@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcoAgro - Consumo de Água</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, sans-serif;
+    }
+
+    body{
+        background:#e8f5e9;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        min-height:100vh;
+    }
+
+    .container{
+        background:white;
+        width:90%;
+        max-width:500px;
+        padding:30px;
+        border-radius:15px;
+        box-shadow:0 0 15px rgba(0,0,0,0.2);
+    }
+
+    h1{
+        text-align:center;
+        color:#2e7d32;
+        margin-bottom:20px;
+    }
+
+    label{
+        display:block;
+        margin-top:15px;
+        font-weight:bold;
+    }
+
+    input{
+        width:100%;
+        padding:10px;
+        margin-top:5px;
+        border:1px solid #ccc;
+        border-radius:8px;
+    }
+
+    button{
+        width:100%;
+        margin-top:20px;
+        padding:12px;
+        background:#2e7d32;
+        color:white;
+        border:none;
+        border-radius:8px;
+        cursor:pointer;
+        font-size:16px;
+    }
+
+    button:hover{
+        background:#1b5e20;
+    }
+
+    .resultado{
+        margin-top:20px;
+        padding:15px;
+        border-radius:10px;
+        text-align:center;
+        display:none;
+    }
+
+    .verde{
+        background:#c8e6c9;
+        color:#1b5e20;
+    }
+
+    .amarelo{
+        background:#fff9c4;
+        color:#f57f17;
+    }
+
+    .vermelho{
+        background:#ffcdd2;
+        color:#b71c1c;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>🌱 EcoAgro</h1>
+
+    <label>Área Plantada (hectares)</label>
+    <input type="number" id="area">
+
+    <label>Horas de Irrigação por Dia</label>
+    <input type="number" id="horas">
+
+    <button onclick="calcular()">Calcular Consumo</button>
+
+    <div id="resultado" class="resultado"></div>
+
+</div>
+
+<script>
+function calcular(){
+
+    let area = Number(document.getElementById("area").value);
+    let horas = Number(document.getElementById("horas").value);
+
+    if(area <= 0 || horas <= 0){
+        alert("Preencha os campos corretamente!");
+        return;
+    }
+
+    // Estimativa simples:
+    // 1000 litros por hectare por hora
+    let consumoDiario = area * horas * 1000;
+    let consumoMensal = consumoDiario * 30;
+
+    let resultado = document.getElementById("resultado");
+
+    resultado.className = "resultado";
+
+    let classificacao = "";
+
+    if(consumoMensal <= 10000){
+        resultado.classList.add("verde");
+        classificacao = "🟢 Sustentável";
+    }
+    else if(consumoMensal <= 30000){
+        resultado.classList.add("amarelo");
+        classificacao = "🟡 Atenção";
+    }
+    else{
+        resultado.classList.add("vermelho");
+        classificacao = "🔴 Consumo Elevado";
+    }
+
+    resultado.style.display = "block";
+
+    resultado.innerHTML = `
+        <h2>Resultado</h2>
+        <p><strong>Consumo Diário:</strong> ${consumoDiario.toLocaleString()} L</p>
+        <p><strong>Consumo Mensal:</strong> ${consumoMensal.toLocaleString()} L</p>
+        <h3>${classificacao}</h3>
+    `;
+}
+</script>
+
+</body>
+</html>
