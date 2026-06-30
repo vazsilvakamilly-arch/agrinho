@@ -1,158 +1,77 @@
+<!-- index.html -->
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>EcoAgro - Consumo de Água</title>
-
-<style>
-    *{
-        margin:0;
-        padding:0;
-        box-sizing:border-box;
-        font-family:Arial, sans-serif;
-    }
-
-    body{
-        background:#e8f5e9;
-        display:flex;
-        justify-content:center;
-        align-items:center;
-        min-height:100vh;
-    }
-
-    .container{
-        background:white;
-        width:90%;
-        max-width:500px;
-        padding:30px;
-        border-radius:15px;
-        box-shadow:0 0 15px rgba(0,0,0,0.2);
-    }
-
-    h1{
-        text-align:center;
-        color:#2e7d32;
-        margin-bottom:20px;
-    }
-
-    label{
-        display:block;
-        margin-top:15px;
-        font-weight:bold;
-    }
-
-    input{
-        width:100%;
-        padding:10px;
-        margin-top:5px;
-        border:1px solid #ccc;
-        border-radius:8px;
-    }
-
-    button{
-        width:100%;
-        margin-top:20px;
-        padding:12px;
-        background:#2e7d32;
-        color:white;
-        border:none;
-        border-radius:8px;
-        cursor:pointer;
-        font-size:16px;
-    }
-
-    button:hover{
-        background:#1b5e20;
-    }
-
-    .resultado{
-        margin-top:20px;
-        padding:15px;
-        border-radius:10px;
-        text-align:center;
-        display:none;
-    }
-
-    .verde{
-        background:#c8e6c9;
-        color:#1b5e20;
-    }
-
-    .amarelo{
-        background:#fff9c4;
-        color:#f57f17;
-    }
-
-    .vermelho{
-        background:#ffcdd2;
-        color:#b71c1c;
-    }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgroEco - Agricultura Sustentável</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<div class="container">
+<header>
+  <h1>🌱 AgroEco</h1>
+  <p>Agro forte, futuro sustentável</p>
+</header>
 
-    <h1>🌱 EcoAgro</h1>
+<section class="container">
+
+  <div class="card">
+    <h2>Calculadora de Consumo de Água</h2>
 
     <label>Área Plantada (hectares)</label>
     <input type="number" id="area">
 
-    <label>Horas de Irrigação por Dia</label>
-    <input type="number" id="horas">
+    <label>Cultura</label>
+    <select id="cultura">
+      <option value="6000">Milho</option>
+      <option value="5500">Soja</option>
+      <option value="8000">Hortaliças</option>
+      <option value="7000">Café</option>
+    </select>
 
-    <button onclick="calcular()">Calcular Consumo</button>
+    <label>Dias de Irrigação</label>
+    <input type="number" id="dias">
 
-    <div id="resultado" class="resultado"></div>
+    <button onclick="calcular()">Calcular</button>
 
-</div>
+    <div id="resultado"></div>
+  </div>
 
-<script>
-function calcular(){
+  <div class="card">
+    <h2>Dicas Sustentáveis</h2>
 
-    let area = Number(document.getElementById("area").value);
-    let horas = Number(document.getElementById("horas").value);
+    <ul>
+      <li>💧 Economize água.</li>
+      <li>🌳 Preserve as matas ciliares.</li>
+      <li>♻ Faça reciclagem.</li>
+      <li>🌾 Utilize rotação de culturas.</li>
+      <li>☀ Invista em energia solar.</li>
+    </ul>
+  </div>
 
-    if(area <= 0 || horas <= 0){
-        alert("Preencha os campos corretamente!");
-        return;
-    }
+  <div class="card">
+    <h2>Quiz</h2>
 
-    // Estimativa simples:
-    // 1000 litros por hectare por hora
-    let consumoDiario = area * horas * 1000;
-    let consumoMensal = consumoDiario * 30;
+    <p>Qual prática ajuda a conservar o solo?</p>
 
-    let resultado = document.getElementById("resultado");
+    <button onclick="quiz(true)">Rotação de culturas</button>
 
-    resultado.className = "resultado";
+    <button onclick="quiz(false)">Queimadas</button>
 
-    let classificacao = "";
+    <button onclick="quiz(false)">Desmatamento</button>
 
-    if(consumoMensal <= 10000){
-        resultado.classList.add("verde");
-        classificacao = "🟢 Sustentável";
-    }
-    else if(consumoMensal <= 30000){
-        resultado.classList.add("amarelo");
-        classificacao = "🟡 Atenção";
-    }
-    else{
-        resultado.classList.add("vermelho");
-        classificacao = "🔴 Consumo Elevado";
-    }
+    <h3 id="quizResultado"></h3>
 
-    resultado.style.display = "block";
+  </div>
 
-    resultado.innerHTML = `
-        <h2>Resultado</h2>
-        <p><strong>Consumo Diário:</strong> ${consumoDiario.toLocaleString()} L</p>
-        <p><strong>Consumo Mensal:</strong> ${consumoMensal.toLocaleString()} L</p>
-        <h3>${classificacao}</h3>
-    `;
-}
-</script>
+</section>
+
+<footer>
+Projeto AgroEco © 2026
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
